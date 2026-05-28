@@ -11,8 +11,8 @@ import { routes } from './router/routes.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config/supabase.js';
 
 // Flag para decidir qué implementación de autenticación usar
-const USE_SUPABASE_AUTH = true;   // Cambiar a true cuando se active Supabase
-const USE_SUPABASE_DATA = true;   // Cambiar a true cuando se active Supabase
+const USE_SUPABASE_AUTH = false;   // Cambiar a true cuando se active Supabase
+const USE_SUPABASE_DATA = false;   // Cambiar a true cuando se active Supabase
 
 export function bootstrap() {
     const appState = new AppState();
