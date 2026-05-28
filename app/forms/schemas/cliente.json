@@ -1,0 +1,14 @@
+{
+  "title": "Nuevo Cliente",
+  "fields": [
+    { "name": "nombre", "label": "Nombre del Cliente", "type": "text", "required": true },
+    { "name": "email", "label": "Correo Electrónico", "type": "email" },
+    { "name": "telefono", "label": "Teléfono", "type": "text" },
+    { "name": "estado_captacion", "label": "Estado", "type": "select", "options": [
+      { "value": "contacto", "label": "Contacto" },
+      { "value": "interesado", "label": "Interesado" },
+      { "value": "intencion", "label": "Intención" },
+      { "value": "compra", "label": "Compra" }
+    ]}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Nuevo Material",
+  "fields": [
+    { "name": "nombre", "label": "Nombre", "type": "text", "required": true },
+    { "name": "familia", "label": "Familia", "type": "text" },
+    { "name": "unidad", "label": "Unidad", "type": "select", "options": [
+      { "value": "individual", "label": "Individual" },
+      { "value": "caja", "label": "Caja" },
+      { "value": "saco", "label": "Saco" },
+      { "value": "palet", "label": "Palet" },
+      { "value": "camion", "label": "Camión" }
+    ]},
+    { "name": "stock", "label": "Stock", "type": "number" },
+    { "name": "coste", "label": "Coste unitario (€)", "type": "number" },
+    { "name": "beneficio", "label": "Beneficio (%)", "type": "number" },
+    { "name": "ubicacion", "label": "Ubicación", "type": "text" }
+  ]
+}

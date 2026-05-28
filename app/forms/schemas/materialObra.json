@@ -1,0 +1,11 @@
+{
+  "title": "Nuevo Material en Obra",
+  "fields": [
+    { "name": "proyecto", "label": "Proyecto", "type": "select", "options": [] },
+    { "name": "material", "label": "Material", "type": "select", "options": [] },
+    { "name": "cantidad", "label": "Cantidad", "type": "number" },
+    { "name": "ubicacion_obra", "label": "Ubicación en obra", "type": "text" },
+    { "name": "requisicion_id", "label": "ID Requisición", "type": "text" },
+    { "name": "fecha_recepcion", "label": "Fecha recepción", "type": "date" }
+  ]
+}

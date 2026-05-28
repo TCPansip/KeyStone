@@ -1,0 +1,1 @@
+export { ProyectoDetailLayoutView as ProyectoView } from './ProyectoDetailLayoutView.js';

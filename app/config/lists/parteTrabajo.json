@@ -1,0 +1,11 @@
+{
+  "columns": [
+    { "key": "descripcion", "label": "Descripción" },
+    { "key": "fecha_inicio", "label": "Fecha inicio" },
+    { "key": "tipo_duracion", "label": "Duración" },
+    { "key": "coste", "label": "Coste", "align": "right" }
+  ],
+  "title": "Partes de Trabajo",
+  "subtitle": "Registro de actividades en obra",
+  "emptyMessage": "No hay partes de trabajo"
+}

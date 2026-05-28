@@ -1,0 +1,13 @@
+{
+  "columns": [
+    { "key": "nombre", "label": "Nombre" },
+    { "key": "cliente", "label": "Cliente" },
+    { "key": "fase", "label": "Fase" },
+    { "key": "estado", "label": "Estado" },
+    { "key": "presupuesto", "label": "Presupuesto", "align": "right" },
+    { "key": "ubicacion", "label": "Ubicación" }
+  ],
+  "title": "Proyectos de Obra",
+  "subtitle": "Gestión integral y progreso de construcciones",
+  "emptyMessage": "No hay proyectos"
+}

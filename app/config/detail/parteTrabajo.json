@@ -1,0 +1,7 @@
+{
+  "fields": ["tarea_id", "fecha_inicio", "descripcion", "tipo_duracion", "trabajadores"],
+  "labels": {
+    "tarea_id": "Tarea",
+    "trabajadores": "Trabajadores"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "columns": [
+    { "key": "nombre", "label": "Material" },
+    { "key": "familia", "label": "Familia" },
+    { "key": "stock", "label": "Stock", "align": "right" },
+    { "key": "unidad", "label": "Unidad" },
+    { "key": "ubicacion", "label": "Ubicación" }
+  ],
+  "title": "Almacén",
+  "subtitle": "Inventario de materiales",
+  "emptyMessage": "No hay materiales"
+}

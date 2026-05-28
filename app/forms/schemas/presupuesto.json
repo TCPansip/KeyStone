@@ -1,0 +1,9 @@
+{
+  "title": "Nuevo Presupuesto",
+  "fields": [
+    { "name": "proyecto", "label": "Proyecto", "type": "select", "options": [] },
+    { "name": "concepto", "label": "Concepto", "type": "text", "required": true },
+    { "name": "importe", "label": "Importe (€)", "type": "number", "required": true },
+    { "name": "fecha", "label": "Fecha", "type": "date" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Nuevo Plano",
+  "fields": [
+    { "name": "nombre", "label": "Nombre", "type": "text", "required": true },
+    { "name": "proyecto_id", "label": "Proyecto", "type": "select", "options": [] },
+    { "name": "url", "label": "URL", "type": "text" }
+  ]
+}

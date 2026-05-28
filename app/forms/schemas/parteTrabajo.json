@@ -1,0 +1,14 @@
+{
+  "title": "Nuevo Parte de Trabajo",
+  "fields": [
+    { "name": "tarea_id", "label": "Tarea", "type": "select", "options": [] },
+    { "name": "fecha_inicio", "label": "Fecha inicio", "type": "date" },
+    { "name": "descripcion", "label": "Descripción", "type": "text", "required": true },
+    { "name": "tipo_duracion", "label": "Tipo duración", "type": "select", "options": [
+      { "value": "diario", "label": "Diario" },
+      { "value": "semanal", "label": "Semanal" },
+      { "value": "mensual", "label": "Mensual" }
+    ]},
+    { "name": "trabajadores", "label": "Trabajadores (IDs separados por comas)", "type": "text" }
+  ]
+}

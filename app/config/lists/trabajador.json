@@ -1,0 +1,13 @@
+{
+  "columns": [
+    { "key": "nombre", "label": "Nombre" },
+    { "key": "puesto", "label": "Puesto" },
+    { "key": "especialidad", "label": "Especialidad" },
+    { "key": "telefono", "label": "Teléfono" },
+    { "key": "coste_diario", "label": "Coste/día", "align": "right" },
+    { "key": "activo", "label": "Activo" }
+  ],
+  "title": "Trabajadores",
+  "subtitle": "Plantilla de personal de obra",
+  "emptyMessage": "No hay trabajadores"
+}

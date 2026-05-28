@@ -1,0 +1,8 @@
+{
+  "fields": ["nombre", "familia", "stock", "coste", "unidad", "ubicacion"],
+  "labels": {
+    "nombre": "Nombre",
+    "familia": "Familia",
+    "unidad": "Unidad"
+  }
+}

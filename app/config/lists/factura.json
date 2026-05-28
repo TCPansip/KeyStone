@@ -1,0 +1,12 @@
+{
+  "columns": [
+    { "key": "proveedor", "label": "Proveedor" },
+    { "key": "proyecto_nombre", "label": "Proyecto" },
+    { "key": "importe", "label": "Importe", "align": "right" },
+    { "key": "fecha_emision", "label": "Fecha" },
+    { "key": "pagada", "label": "Estado" }
+  ],
+  "title": "Facturas",
+  "subtitle": "Control de facturación",
+  "emptyMessage": "No hay facturas"
+}

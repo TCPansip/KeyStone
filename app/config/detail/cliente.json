@@ -1,0 +1,6 @@
+{
+  "fields": ["nombre", "email", "telefono", "estado_captacion", "direccion", "NIF"],
+  "labels": {
+    "NIF": "NIF"
+  }
+}

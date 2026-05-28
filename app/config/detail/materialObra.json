@@ -1,0 +1,4 @@
+{
+  "fields": ["proyecto", "material", "cantidad", "ubicacion_obra", "requisicion_id", "fecha_recepcion"],
+  "labels": { "requisicion_id": "Requisición", "fecha_recepcion": "Fecha recepción" }
+}

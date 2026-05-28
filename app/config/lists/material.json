@@ -1,0 +1,13 @@
+{
+  "columns": [
+    { "key": "nombre", "label": "Nombre" },
+    { "key": "familia", "label": "Familia" },
+    { "key": "unidad", "label": "Unidad" },
+    { "key": "stock", "label": "Stock", "align": "right" },
+    { "key": "coste", "label": "Coste Ud.", "align": "right" },
+    { "key": "beneficio", "label": "Beneficio", "align": "right" }
+  ],
+  "title": "Catálogo de Materiales",
+  "subtitle": "Gestión de suministros y costes unitarios",
+  "emptyMessage": "No hay materiales"
+}

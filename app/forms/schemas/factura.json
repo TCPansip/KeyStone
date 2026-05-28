@@ -1,0 +1,14 @@
+{
+  "title": "Nueva Factura",
+  "fields": [
+    { "name": "proyecto", "label": "Proyecto", "type": "select", "options": [] },
+    { "name": "presupuesto_id", "label": "Presupuesto", "type": "select", "options": [] },
+    { "name": "proveedor", "label": "Proveedor", "type": "text", "required": true },
+    { "name": "importe", "label": "Importe (€)", "type": "number", "required": true },
+    { "name": "fecha_emision", "label": "Fecha Emisión", "type": "date" },
+    { "name": "pagada", "label": "Pagada", "type": "select", "options": [
+      { "value": "true", "label": "Sí" },
+      { "value": "false", "label": "No" }
+    ]}
+  ]
+}

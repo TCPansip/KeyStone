@@ -1,0 +1,11 @@
+{
+  "columns": [
+    { "key": "concepto", "label": "Concepto" },
+    { "key": "proyecto_nombre", "label": "Proyecto" },
+    { "key": "importe", "label": "Importe", "align": "right" },
+    { "key": "fecha", "label": "Fecha" }
+  ],
+  "title": "Presupuestos",
+  "subtitle": "Control presupuestario",
+  "emptyMessage": "No hay presupuestos"
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Nuevo Trabajador",
+  "fields": [
+    { "name": "nombre", "label": "Nombre completo", "type": "text", "required": true },
+    { "name": "puesto", "label": "Puesto", "type": "text" },
+    { "name": "especialidad", "label": "Especialidad", "type": "text" },
+    { "name": "telefono", "label": "Teléfono", "type": "text" },
+    { "name": "email", "label": "Correo electrónico", "type": "email" },
+    { "name": "coste_diario", "label": "Coste diario (€)", "type": "number" },
+    { "name": "activo", "label": "Activo", "type": "select", "options": [
+      { "value": "true", "label": "Sí" },
+      { "value": "false", "label": "No" }
+    ]}
+  ]
+}

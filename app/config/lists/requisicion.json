@@ -1,0 +1,11 @@
+{
+  "columns": [
+    { "key": "proyecto", "label": "Proyecto" },
+    { "key": "material", "label": "Material" },
+    { "key": "cantidad", "label": "Cantidad", "align": "right" },
+    { "key": "estado", "label": "Estado" }
+  ],
+  "title": "Requisiciones",
+  "subtitle": "Solicitudes de material para obra",
+  "emptyMessage": "No hay requisiciones"
+}

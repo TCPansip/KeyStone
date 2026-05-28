@@ -1,0 +1,11 @@
+{
+  "columns": [
+    { "key": "categoria", "label": "Categoría" },
+    { "key": "proyecto_nombre", "label": "Proyecto" },
+    { "key": "importe", "label": "Importe", "align": "right" },
+    { "key": "fecha", "label": "Fecha" }
+  ],
+  "title": "Gastos",
+  "subtitle": "Registro de gastos operativos",
+  "emptyMessage": "No hay gastos"
+}

@@ -1,0 +1,12 @@
+{
+  "columns": [
+    { "key": "descripcion", "label": "Descripción" },
+    { "key": "proyecto_id", "label": "Proyecto" },
+    { "key": "fecha_inicio", "label": "Inicio" },
+    { "key": "fecha_fin", "label": "Fin" },
+    { "key": "estado", "label": "Estado" }
+  ],
+  "title": "Ejecución",
+  "subtitle": "Tareas de ejecución de todos los proyectos",
+  "emptyMessage": "No hay tareas de ejecución"
+}

@@ -1,0 +1,6 @@
+{
+  "fields": ["nombre", "proyecto_id", "fecha", "url"],
+  "labels": {
+    "proyecto_id": "Proyecto"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "fields": ["nombre", "puesto", "especialidad", "telefono", "email", "coste_diario", "activo"],
+  "labels": { "coste_diario": "Coste diario" }
+}

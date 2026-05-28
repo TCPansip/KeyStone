@@ -1,0 +1,12 @@
+{
+  "columns": [
+    { "key": "proyecto", "label": "Proyecto" },
+    { "key": "material", "label": "Material" },
+    { "key": "cantidad", "label": "Cantidad", "align": "right" },
+    { "key": "ubicacion_obra", "label": "Ubicación Obra" },
+    { "key": "requisicion_id", "label": "Requisición" }
+  ],
+  "title": "Material en Obra",
+  "subtitle": "Seguimiento de material asignado",
+  "emptyMessage": "No hay materiales en obra"
+}

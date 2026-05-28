@@ -1,0 +1,11 @@
+{
+  "title": "Nuevo Almacén",
+  "fields": [
+    { "name": "nombre", "label": "Nombre", "type": "text" },
+    { "name": "ubicacion", "label": "Ubicación", "type": "text" },
+    { "name": "capacidad", "label": "Capacidad", "type": "number" },
+    { "name": "ocupado", "label": "Ocupado", "type": "number" },
+    { "name": "requisicion_id", "label": "ID Requisición", "type": "text" },
+    { "name": "fecha_recepcion", "label": "Fecha recepción", "type": "date" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "columns": [
+    { "key": "nombre", "label": "Nombre" },
+    { "key": "proyecto_id", "label": "Proyecto" },
+    { "key": "fecha", "label": "Fecha" }
+  ],
+  "title": "Galería",
+  "subtitle": "Imágenes de proyectos",
+  "emptyMessage": "No hay imágenes"
+}

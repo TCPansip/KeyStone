@@ -1,0 +1,11 @@
+{
+  "columns": [
+    { "key": "nombre", "label": "Nombre" },
+    { "key": "email", "label": "Email" },
+    { "key": "telefono", "label": "Teléfono" },
+    { "key": "estado_captacion", "label": "Estado" }
+  ],
+  "title": "Directorio de Clientes",
+  "subtitle": "CRM y fidelización comercial",
+  "emptyMessage": "No hay clientes"
+}

@@ -1,0 +1,3 @@
+{
+  "fields": ["proveedor", "importe", "fecha_emision", "pagada"]
+}

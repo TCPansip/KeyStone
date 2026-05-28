@@ -1,0 +1,19 @@
+{
+  "title": "Nuevo Proyecto",
+  "fields": [
+    { "name": "nombre", "label": "Nombre del Proyecto", "type": "text", "required": true },
+    { "name": "cliente", "label": "Cliente", "type": "text" },
+    { "name": "presupuesto", "label": "Presupuesto (€)", "type": "number" },
+    { "name": "fase", "label": "Fase", "type": "select", "options": [
+      { "value": "planificacion", "label": "Planificación" },
+      { "value": "ejecucion", "label": "Ejecución" },
+      { "value": "cerrado", "label": "Cerrado" }
+    ]},
+    { "name": "estado", "label": "Estado", "type": "select", "options": [
+      { "value": "activo", "label": "Activo" },
+      { "value": "inactivo", "label": "Inactivo" }
+    ]},
+    { "name": "ubicacion", "label": "Ubicación", "type": "text" },
+    { "name": "fecha_inicio", "label": "Fecha de inicio", "type": "date" }
+  ]
+}
