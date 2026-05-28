@@ -33,7 +33,6 @@ export class ProyectoDetailController extends BaseController {
         this.attachTabEvents();
     }
 
-    // ... el resto de métodos permanece igual, no necesitan cambios
     renderLayout() {
         const layout = new ProyectoDetailLayoutView(this.project, this.activeTabs);
         const container = document.getElementById('view-container');

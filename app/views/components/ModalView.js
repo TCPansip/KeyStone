@@ -17,16 +17,18 @@ export class ModalView {
                     <div class="p-5 overflow-y-auto flex-1">${sanitizedBody}</div>
                     <div class="p-4 border-t border-base-100 dark:border-base-800 bg-base-50 dark:bg-base-800/50 flex flex-col sm:flex-row sm:justify-between gap-3 rounded-b-2xl shrink-0">
                         ${readonly ? `
-                            <button class="btn btn-cancel cancel-btn w-full sm:w-auto">Cerrar</button>
+                            <button class="cancel-btn px-5 py-2.5 text-sm font-semibold text-base-700 bg-base-100 hover:bg-base-200 dark:text-base-300 dark:bg-base-800 dark:hover:bg-base-700 rounded-full transition-all active:scale-95 border border-base-200 dark:border-base-700">
+                                Cerrar
+                            </button>
                         ` : `
                             <div class="flex flex-col sm:flex-row gap-2">
-                                ${onDelete ? `<button class="btn btn-delete delete-btn">
+                                ${onDelete ? `<button class="delete-btn px-5 py-2.5 text-sm font-semibold text-red-600 bg-red-50 hover:bg-red-100 dark:text-red-400 dark:bg-red-900/20 dark:hover:bg-red-900/40 rounded-full transition-all active:scale-95 flex items-center justify-center gap-1.5 shadow-sm">
                                     <span class="material-symbols-outlined text-base">delete</span> Eliminar
                                 </button>` : ''}
                             </div>
                             <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
-                                <button class="btn btn-cancel cancel-btn">Cancelar</button>
-                                <button class="btn btn-primary save-btn">
+                                <button class="cancel-btn px-5 py-2.5 text-sm font-semibold text-base-700 bg-base-100 hover:bg-base-200 dark:text-base-300 dark:bg-base-800 dark:hover:bg-base-700 rounded-full transition-all active:scale-95 border border-base-200 dark:border-base-700">Cancelar</button>
+                                <button class="save-btn bg-primary-600 hover:bg-primary-700 text-white px-6 py-2.5 rounded-full text-sm font-semibold shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-1.5">
                                     <span class="material-symbols-outlined text-base">save</span> Guardar
                                 </button>
                             </div>
@@ -61,8 +63,8 @@ export class ModalView {
                                 <h2 class="text-lg font-semibold text-base-900 dark:text-white mb-2">¿Eliminar elemento?</h2>
                                 <p class="text-sm text-base-500 dark:text-base-400 mb-6">${sanitizeHTML(message)}</p>
                                 <div class="flex gap-3 w-full">
-                                    <button class="btn btn-cancel cancel-confirm-btn flex-1">Cancelar</button>
-                                    <button class="btn btn-danger confirm-delete-btn flex-1">Sí, eliminar</button>
+                                    <button class="cancel-confirm-btn px-5 py-2.5 text-sm font-semibold text-base-700 bg-base-100 hover:bg-base-200 dark:text-base-300 dark:bg-base-800 dark:hover:bg-base-700 rounded-full transition-all active:scale-95 border border-base-200 dark:border-base-700 flex-1">Cancelar</button>
+                                    <button class="confirm-delete-btn bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-md hover:shadow-lg transition-all active:scale-95 flex-1">Sí, eliminar</button>
                                 </div>
                             </div>
                         </div>

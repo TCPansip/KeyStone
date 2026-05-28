@@ -11,7 +11,7 @@ export class ParteTrabajoController extends BaseListController {
         this.listConfig = JSON.parse(JSON.stringify(parteTrabajoListConfig));
         const costeCol = this.listConfig.columns.find(c => c.key === 'coste');
         if (costeCol) costeCol.formatter = (v) => v ? (v / 100).toFixed(0) + ' €' : '-';
-        this.formSchema = null;
+        this.formSchema = null; // se construye dinámicamente
         this.detailConfig = {
             fields: ['tarea_id', 'fecha_inicio', 'descripcion', 'tipo_duracion', 'trabajadores'],
             labels: { 'tarea_id': 'Tarea', 'trabajadores': 'Trabajadores' },
@@ -20,7 +20,7 @@ export class ParteTrabajoController extends BaseListController {
     }
 
     async getFilteredData() {
-        let data = await super.getFilteredData();
+        let data = await super.getFilteredData();   // <-- ¡Importante el await!
         const trabajadores = await this.dataService.getTrabajadores();
         return data.map(item => ({
             ...item,
@@ -41,28 +41,31 @@ export class ParteTrabajoController extends BaseListController {
     async getData() { return this.dataService.getPartesTrabajo(); }
     async deleteItem(id) { await this.dataService.deleteParteTrabajo(id); }
 
-    async showForm() {
-        await this._renderParteTrabajoModal(null);
+    // ── Formulario personalizado (creación y edición) ──
+    showForm() {
+        this._renderParteTrabajoModal(null);
     }
 
-    async showDetail(item) {
-        await this._renderParteTrabajoModal(item);
+    showDetail(item) {
+        this._renderParteTrabajoModal(item);
     }
 
     async _renderParteTrabajoModal(item = null) {
         const isEdit = !!item;
         const modal = new ModalView();
 
-        // Obtener datos necesarios
+        // Obtener proyectos activos en ejecución
         const todosProyectos = await this.dataService.getProjects();
         const proyectosEjecucion = todosProyectos.filter(p => p.estado === 'activo' && p.fase === 'ejecucion');
+
+        // Obtener todos los trabajadores
         const todosTrabajadores = await this.dataService.getTrabajadores();
 
-        // Tareas para el proyecto inicial (si existe)
+        // Tareas del proyecto inicial (si se está editando)
         let tareasDisponibles = [];
         if (isEdit && item.proyecto) {
-            tareasDisponibles = await this.dataService.getTareasByProject(item.proyecto);
-            tareasDisponibles = tareasDisponibles.filter(t => t.tipo === 'ejecucion');
+            const tareas = await this.dataService.getTareasByProject(item.proyecto);
+            tareasDisponibles = tareas.filter(t => t.tipo === 'ejecucion');
         }
 
         // Estado de trabajadores seleccionados
@@ -91,7 +94,7 @@ export class ParteTrabajoController extends BaseListController {
             return html;
         };
 
-        // HTML del formulario (proyecto y tarea con opciones ya cargadas)
+        // HTML del formulario
         const bodyHtml = `
         <div class="space-y-4">
             <div class="flex flex-col gap-1.5">
@@ -167,21 +170,21 @@ export class ParteTrabajoController extends BaseListController {
             }
         });
 
-        // Configurar dinámica de selects
+        // Configurar dinámica de selects (después de que el modal esté en el DOM)
         setTimeout(() => {
             const proyectoSelect = document.getElementById('pt-proyecto');
             const tareaSelect = document.getElementById('pt-tarea');
             const container = document.getElementById('trabajadores-container');
             const addBtn = document.getElementById('add-trabajador-btn');
 
-            const cargarTareas = () => {
+            const cargarTareas = async () => {
                 const proyId = proyectoSelect.value;
-                this.dataService.getTareasByProject(proyId).then(tareas => {
-                    const filtradas = tareas.filter(t => t.tipo === 'ejecucion');
-                    tareaSelect.innerHTML = filtradas.map(t => `<option value="${t.id}">${t.descripcion}</option>`).join('');
-                });
+                const tareas = await this.dataService.getTareasByProject(proyId);
+                const filtradas = tareas.filter(t => t.tipo === 'ejecucion');
+                tareaSelect.innerHTML = filtradas.map(t => `<option value="${t.id}">${t.descripcion}</option>`).join('');
             };
             proyectoSelect.addEventListener('change', cargarTareas);
+            if (isEdit) cargarTareas();
 
             const actualizarSelects = () => {
                 const allSelects = container.querySelectorAll('.trabajador-select');

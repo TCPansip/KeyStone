@@ -14,7 +14,7 @@ export class RequisicionController extends BaseListController {
         this.formSchema = null;
     }
 
-    async getData() { return await this.dataService.getRequisiciones(); }
+    async getData() { return this.dataService.getRequisiciones(); }
     async deleteItem(id) { await this.dataService.deleteRequisicion(id); }
     async addItem(data) {
         data.cantidad = parseInt(data.cantidad) || 0;
@@ -30,10 +30,8 @@ export class RequisicionController extends BaseListController {
             const schema = JSON.parse(JSON.stringify(requisicionSchema));
             const proyectos = await this.dataService.getProjects();
             const materiales = await this.dataService.getMaterials();
-            const proyectoField = schema.fields.find(f => f.name === 'proyecto');
-            if (proyectoField) proyectoField.options = proyectos.map(p => ({ value: p.id, label: p.nombre }));
-            const materialField = schema.fields.find(f => f.name === 'material');
-            if (materialField) materialField.options = materiales.map(m => ({ value: m.id, label: m.nombre }));
+            schema.fields.find(f => f.name === 'proyecto').options = proyectos.map(p => ({ value: p.id, label: p.nombre }));
+            schema.fields.find(f => f.name === 'material').options = materiales.map(m => ({ value: m.id, label: m.nombre }));
             this.formSchema = schema;
         }
         super.showForm();

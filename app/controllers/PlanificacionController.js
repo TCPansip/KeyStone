@@ -15,7 +15,7 @@ export class PlanificacionController extends BaseListController {
             'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
         }">${v}</span>`;
         this.detailConfig = planificacionDetailConfig;
-        this.formSchema = null; // se construye en showForm
+        this.formSchema = null;
     }
 
     async getData() {

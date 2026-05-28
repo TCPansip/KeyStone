@@ -1,28 +1,52 @@
 import { IDataService } from '../interfaces/IDataService.js';
 
+const TABLE_PREFIXES = {
+    projects: 'P-', clients: 'C-', materials: 'MAT-', tareas: 'TAR-', partes_trabajo: 'PT-',
+    trabajadores: 'TRAB-', requisiciones: 'REQ-', almacenes: 'ALM-', material_obra: 'MO-',
+    presupuestos: 'PRE-', facturas: 'FAC-', gastos: 'GAS-', documentos: 'DOC-',
+};
+
 export class SupabaseService extends IDataService {
     constructor(url, key) {
         super();
         this.client = supabase.createClient(url, key);
     }
 
-    // ─── Helpers ─────────────────────────────────
+    async _ensureId(table, item) {
+        if (item.id) return;
+        const prefix = TABLE_PREFIXES[table] || '';
+        const { data, error } = await this.client
+            .from(table)
+            .select('id')
+            .order('id', { ascending: false })
+            .limit(1);
+        if (error) throw error;
+        let nextNum = 1;
+        if (data && data.length > 0) {
+            const lastId = data[0].id;
+            const match = lastId.match(/\d+/);
+            if (match) nextNum = parseInt(match[0]) + 1;
+        }
+        item.id = `${prefix}${String(nextNum).padStart(3, '0')}`;
+    }
+
     async _getAll(table) {
         const { data, error } = await this.client.from(table).select('*');
         if (error) throw error;
-        return data;
+        return data || [];
     }
 
     async _add(table, item) {
-        const { data, error } = await this.client.from(table).insert([item]).select();
+        await this._ensureId(table, item);
+        const { data, error } = await this.client.from(table).insert([item]);
         if (error) throw error;
-        return data[0];
+        return data ? data[0] : item;
     }
 
     async _update(table, id, updates) {
-        const { data, error } = await this.client.from(table).update(updates).eq('id', id).select();
+        const { data, error } = await this.client.from(table).update(updates).eq('id', id);
         if (error) throw error;
-        return data[0];
+        return data ? data[0] : updates;
     }
 
     async _delete(table, id) {
@@ -30,7 +54,7 @@ export class SupabaseService extends IDataService {
         if (error) throw error;
     }
 
-    // ─── Accesores por tabla ─────────────────────
+    // ─── Accesores (sin cambios) ─────────────────────
     async getProjects() { return this._getAll('projects'); }
     async getClients() { return this._getAll('clients'); }
     async getMaterials() { return this._getAll('materials'); }
@@ -48,19 +72,17 @@ export class SupabaseService extends IDataService {
     async getTareasByProject(projectId) {
         const { data, error } = await this.client.from('tareas').select('*').eq('proyecto_id', projectId);
         if (error) throw error;
-        return data;
+        return data || [];
     }
 
     async getDocumentosByProject(projectId, tipo) {
         const { data, error } = await this.client.from('documentos')
-            .select('*')
-            .eq('proyecto_id', projectId)
-            .eq('tipo', tipo);
+            .select('*').eq('proyecto_id', projectId).eq('tipo', tipo);
         if (error) throw error;
-        return data;
+        return data || [];
     }
 
-    // ─── Mutaciones ─────────────────────────────
+    // ─── Mutaciones (sin cambios) ───────────────────
     async addProject(project) { return this._add('projects', project); }
     async addClient(client) { return this._add('clients', client); }
     async addMaterial(material) { return this._add('materials', material); }

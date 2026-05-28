@@ -14,8 +14,8 @@ export class ClienteController extends BaseListController {
         this.detailConfig = clienteDetailConfig;
     }
 
-    getData() { return this.dataService.getClients(); }
-    deleteItem(id) { this.dataService.deleteClient(id); }
-    addItem(data) { this.dataService.addClient(data); }
-    updateItem(id, data) { this.dataService.updateClient(id, data); }
+    async getData() { return this.dataService.getClients(); }
+    async deleteItem(id) { await this.dataService.deleteClient(id); }
+    async addItem(data) { await this.dataService.addClient(data); }
+    async updateItem(id, data) { await this.dataService.updateClient(id, data); }
 }

@@ -12,21 +12,19 @@ export class AlmacenController extends BaseListController {
         if (costeCol) costeCol.formatter = (v) => (v / 100).toFixed(0) + ' €';
         this.formSchema = materialSchema;
         this.detailConfig = JSON.parse(JSON.stringify(almacenDetailConfig));
-        this.detailConfig.formatters = {
-            'coste': (v) => (v / 100).toFixed(0) + ' €'
-        };
+        this.detailConfig.formatters = { 'coste': (v) => (v / 100).toFixed(0) + ' €' };
     }
 
-    getData() { return this.dataService.getMaterials(); }
-    deleteItem(id) { this.dataService.deleteMaterial(id); }
-    addItem(data) {
+    async getData() { return this.dataService.getMaterials(); }
+    async deleteItem(id) { await this.dataService.deleteMaterial(id); }
+    async addItem(data) {
         data.stock = parseInt(data.stock) || 0;
         data.coste = Math.round(parseFloat(data.coste) * 100);
-        this.dataService.addMaterial(data);
+        await this.dataService.addMaterial(data);
     }
-    updateItem(id, data) {
+    async updateItem(id, data) {
         if (data.coste) data.coste = Math.round(parseFloat(data.coste) * 100);
         if (data.stock) data.stock = parseInt(data.stock);
-        this.dataService.updateMaterial(id, data);
+        await this.dataService.updateMaterial(id, data);
     }
 }

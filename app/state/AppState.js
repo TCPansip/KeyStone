@@ -64,7 +64,30 @@ export class AppState {
     }
 
     _loadPermissions(role) {
-        // Protección: devolver objeto vacío si permissionsData no está disponible
-        return (permissionsData && permissionsData[role]) || {};
+        // Intenta cargar los permisos del JSON externo
+        const rolePermissions = permissionsData[role];
+        if (rolePermissions) return rolePermissions;
+
+        // Fallback para roles no definidos: permisos mínimos para evitar bloqueos
+        console.warn(`Rol "${role}" no encontrado en permissions.json. Otorgando permisos mínimos.`);
+        return {
+            dashboard: true,         // al menos poder ver el dashboard
+            proyectos: false,
+            clientes: false,
+            materiales: false,
+            partes_trabajo: false,
+            requisiciones: false,
+            almacen: false,
+            material_obra: false,
+            presupuestos: false,
+            facturas: false,
+            gastos: false,
+            trabajadores: false,
+            planificacion: false,
+            ejecucion: false,
+            contratos: false,
+            planos: false,
+            galeria: false
+        };
     }
 }

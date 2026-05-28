@@ -16,8 +16,10 @@ export class PresupuestoController extends BaseListController {
     }
 
     async getData() {
-        const presupuestos = await this.dataService.getPresupuestos();
-        const proyectos = await this.dataService.getProjects();
+        const [presupuestos, proyectos] = await Promise.all([
+            this.dataService.getPresupuestos(),
+            this.dataService.getProjects()
+        ]);
         return presupuestos.map(p => ({
             ...p,
             proyecto_nombre: proyectos.find(proj => proj.id === p.proyecto)?.nombre || p.proyecto

@@ -22,7 +22,7 @@ export class ProyectoController extends BaseListController {
         return [...projects].sort((a, b) => new Date(b.fecha_inicio) - new Date(a.fecha_inicio));
     }
 
-    deleteItem(id) { this.dataService.deleteProject(id); }
+    async deleteItem(id) { await this.dataService.deleteProject(id); }
     async addItem(data) {
         data.presupuesto = Math.round(parseFloat(data.presupuesto) * 100);
         data.coste = 0;

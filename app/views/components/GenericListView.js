@@ -63,10 +63,10 @@ export class GenericListView {
                 </div>
                 <div class="flex w-full sm:w-auto gap-3">
                     ${cfg.showSearch ? `
-                    <input type="search" data-action="search" placeholder="Buscar..." value="${sanitizeHTML(cfg.searchTerm)}" class="input-field-search px-4 py-2.5 bg-base-100 dark:bg-base-800 border border-base-200 dark:border-base-700 rounded-full text-sm focus:ring-2 focus:ring-primary-500 outline-none w-full sm:w-64">
+                    <input type="search" data-action="search" placeholder="Buscar..." value="${sanitizeHTML(cfg.searchTerm)}" class="px-4 py-2.5 bg-base-100 dark:bg-base-800 border border-base-200 dark:border-base-700 rounded-full text-sm focus:ring-2 focus:ring-primary-500 outline-none w-full sm:w-64">
                     ` : ''}
                     ${cfg.showAddButton ? `
-                    <button data-action="${cfg.addButtonAction}" class="btn btn-primary">
+                    <button data-action="${cfg.addButtonAction}" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-2.5 rounded-full font-semibold shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
                         <span class="material-symbols-outlined">add</span> ${sanitizeHTML(cfg.addButtonText)}
                     </button>` : ''}
                 </div>

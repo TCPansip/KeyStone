@@ -135,7 +135,7 @@ export class BaseListController extends BaseController {
                         await this.loadingService.wrap(this.deleteItem(item.id));
                         modal.close();
                         this.eventBus.publish('toast', { message: `${this.entityName} eliminado`, type: 'success' });
-                        this.renderList();
+                        await this.renderList();
                     } catch (e) {
                         this.eventBus.publish('toast', { message: `Error al eliminar ${this.entityName}`, type: 'error' });
                     }
@@ -168,7 +168,7 @@ export class BaseListController extends BaseController {
                         }
                         modal.close();
                         this.eventBus.publish('toast', { message: `${this.entityName} actualizado`, type: 'success' });
-                        this.renderList();
+                        await this.renderList();
                     } catch (e) {
                         this.eventBus.publish('toast', { message: `Error al actualizar ${this.entityName}`, type: 'error' });
                     }
@@ -199,7 +199,7 @@ export class BaseListController extends BaseController {
                         await this.loadingService.wrap(this.addItem(sanitizedData));
                         modal.close();
                         this.eventBus.publish('toast', { message: `${this.entityName} creado exitosamente`, type: 'success' });
-                        this.renderList();
+                        await this.renderList();
                     } catch (e) {
                         this.eventBus.publish('toast', { message: `Error al crear ${this.entityName}`, type: 'error' });
                     }

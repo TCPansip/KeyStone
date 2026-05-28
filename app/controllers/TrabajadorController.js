@@ -22,16 +22,16 @@ export class TrabajadorController extends BaseListController {
         };
     }
 
-    getData() { return this.dataService.getTrabajadores(); }
-    deleteItem(id) { this.dataService.deleteTrabajador(id); }
-    addItem(data) {
+    async getData() { return this.dataService.getTrabajadores(); }
+    async deleteItem(id) { await this.dataService.deleteTrabajador(id); }
+    async addItem(data) {
         data.activo = data.activo === 'true';
         data.coste_diario = Math.round(parseFloat(data.coste_diario) * 100);
-        this.dataService.addTrabajador(data);
+        await this.dataService.addTrabajador(data);
     }
-    updateItem(id, data) {
+    async updateItem(id, data) {
         if (data.activo !== undefined) data.activo = data.activo === true || data.activo === 'true';
         if (data.coste_diario) data.coste_diario = Math.round(parseFloat(data.coste_diario) * 100);
-        this.dataService.updateTrabajador(id, data);
+        await this.dataService.updateTrabajador(id, data);
     }
 }
